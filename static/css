@@ -1,0 +1,161 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f7f8fc;
+    color: #212529;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Main cards */
+.card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.11);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 9px 18px;
+}
+
+.btn-danger {
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+}
+
+/* Form controls */
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 11px 13px;
+    border: 1px solid #dee2e6;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.12);
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-accepted {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-fulfilled {
+    background: #cff4fc;
+    color: #055160;
+}
+
+.status-closed {
+    background: #e2e3e5;
+    color: #41464b;
+}
+
+/* Page headings */
+.page-title {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.page-subtitle {
+    color: #6c757d;
+}
+
+/* Dashboard statistics */
+.stat-card {
+    padding: 22px;
+    border-radius: 16px;
+    background: white;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* Donor/request information */
+.info-label {
+    color: #6c757d;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.info-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+/* Hero section */
+.hero-section {
+    background: linear-gradient(135deg, #dc3545, #a71d2a);
+    color: white;
+    border-radius: 22px;
+    padding: 45px;
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.2);
+}
+
+.hero-section h1 {
+    font-weight: 800;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+/* Tables */
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    font-weight: 700;
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 28px 20px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+}

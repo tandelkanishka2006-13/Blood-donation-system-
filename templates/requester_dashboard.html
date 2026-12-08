@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Requester Dashboard | BloodConnect</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fc;
+            color: #172033;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .topbar {
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            color: #df1f45;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-text {
+            color: #737b89;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* NOTIFICATION */
+
+        .notification-badge {
+            background: #fff0f3;
+            color: #df1f45;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            color: #df1f45;
+            border: 1px solid #f0c7d0;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .logout-btn:hover {
+            background: #fff0f3;
+            color: #c9183b;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 42px 20px 70px;
+        }
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-badge {
+            display: inline-block;
+            background: #fff0f3;
+            color: #df1f45;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        .main h1 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #737b89;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           ALERTS
+        ========================= */
+
+        .alert {
+            border: none;
+            border-radius: 13px;
+            padding: 14px 17px;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        /* =========================
+           REQUEST FORM
+        ========================= */
+
+        .request-form-card {
+            background: #ffffff;
+            border: 1px solid #e9e9ed;
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 35px rgba(25, 30, 45, 0.06);
+        }
+
+        .request-form-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .request-form-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: #fff0f3;
+            color: #df1f45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .request-form-header h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0 0 5px;
+        }
+
+        .request-form-header p {
+            margin: 0;
+            color: #858b98;
+            font-size: 13px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #293246;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            height: 48px;
+            border-radius: 11px;
+            border: 1px solid #dfe2e8;
+            font-size: 14px;
+            color: #252b38;
+            padding: 0 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #df1f45;
+            box-shadow: 0 0 0 4px rgba(223, 31, 69, 0.08);
+        }
+
+        .submit-request-btn {
+            width: 100%;
+            height: 50px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 11px;
+            background: #df1f45;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .submit-request-btn:hover {
+            background: #c9183b;
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           MY REQUESTS HEADER
+        ========================= */
+
+        .requests-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .requests-heading h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .requests-heading p {
+            color: #858b98;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .request-label {
+            background: #fff0f3;
+            color: #df1f45;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           REQUEST CARD
+        ========================= */
+
+        .request-card {
+            background: #ffffff;
+            border: 1px solid #e9e9ed;
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 35px rgba(25, 30, 45, 0.06);
+            transition: 0.2s ease;
+        }
+
+        .request-card:hover {
+            box-shadow: 0 15px 40px rgba(25, 30, 45, 0.08);
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           BLOOD GROUP
+        ========================= */
+
+        .blood {
+            width: 62px;
+            height: 62px;
+            border-radius: 17px;
+            background: #fff0f3;
+            color: #df1f45;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           REQUEST INFO
+        ========================= */
+
+        .request-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #252b38;
+            margin-bottom: 8px;
+        }
+
+        .info {
+            color: #737b89;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .pending {
+            background: #fff4dc;
+            color: #a56800;
+        }
+
+        .accepted {
+            background: #e8f7ee;
+            color: #218544;
+        }
+
+        .fulfilled {
+            background: #e9f1ff;
+            color: #275ca8;
+        }
+
+        .closed {
+            background: #eeeeef;
+            color: #5e636b;
+        }
+
+        /* =========================
+           DONOR CONNECTION
+        ========================= */
+
+        .donor-box {
+            margin-top: 22px;
+            background: #f8fcf9;
+            border: 1px solid #d9eee2;
+            border-radius: 17px;
+            padding: 22px;
+        }
+
+        .donor-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .donor-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: #e8f7ee;
+            color: #218544;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .donor-box h5 {
+            margin: 0;
+            color: #218544;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .donor-subtitle {
+            color: #7a8a80;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .contact-item {
+            background: #ffffff;
+            border: 1px solid #e2eee7;
+            border-radius: 11px;
+            padding: 12px;
+        }
+
+        .contact-label {
+            display: block;
+            color: #8b9690;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 5px;
+        }
+
+        .contact-value {
+            color: #303b34;
+            font-size: 13px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        /* =========================
+           ACTION BUTTONS
+        ========================= */
+
+        .action-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 17px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+            margin-right: 6px;
+        }
+
+        .fulfill {
+            background: #218544;
+            color: white;
+        }
+
+        .fulfill:hover {
+            background: #176c35;
+            transform: translateY(-1px);
+        }
+
+        .close {
+            background: #6c737b;
+            color: white;
+        }
+
+        .close:hover {
+            background: #555b62;
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           FULFILLED
+        ========================= */
+
+        .completed-box {
+            margin-top: 22px;
+            background: #f7fbff;
+            border: 1px solid #dce8f7;
+            border-radius: 17px;
+            padding: 20px;
+        }
+
+        .completed-box h5 {
+            color: #275ca8;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .completed-box p {
+            color: #737b89;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* =========================
+           CLOSED
+        ========================= */
+
+        .closed-box {
+            margin-top: 22px;
+            background: #fafafa;
+            border: 1px solid #e4e4e4;
+            border-radius: 17px;
+            padding: 20px;
+        }
+
+        .closed-box h5 {
+            color: #5e636b;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .closed-box p {
+            color: #737b89;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty {
+            background: #ffffff;
+            border: 1px solid #e9e9ed;
+            border-radius: 22px;
+            padding: 65px 20px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(25, 30, 45, 0.05);
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            border-radius: 20px;
+            background: #fff0f3;
+            color: #df1f45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .empty h4 {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .empty p {
+            color: #858b98;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .bottom-note {
+            text-align: center;
+            margin-top: 35px;
+            color: #9a9faa;
+            font-size: 12px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 767px) {
+
+            .main {
+                padding: 30px 15px 50px;
+            }
+
+            .main h1 {
+                font-size: 31px;
+            }
+
+            .request-form-card,
+            .request-card {
+                padding: 20px;
+                border-radius: 18px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-text {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .topbar {
+                height: 65px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .logout-btn {
+                padding: 8px 13px;
+            }
+
+            .request-title {
+                font-size: 17px;
+            }
+
+            .blood {
+                width: 55px;
+                height: 55px;
+                font-size: 15px;
+            }
+
+            .action-btn {
+                width: 100%;
+                margin: 4px 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="topbar">
+
+    <div class="container d-flex justify-content-between align-items-center">
+
+        <a href="/" class="brand">
+            🩸 BloodConnect
+        </a>
+
+        <div class="nav-right">
+
+            <span class="nav-text">
+                Requester Dashboard
+            </span>
+
+            {% if unread_count > 0 %}
+                <span class="notification-badge">
+                    🔔 {{ unread_count }}
+                </span>
+            {% endif %}
+
+            <a href="/logout" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<div class="main">
+
+
+    <!-- PAGE HEADER -->
+
+    <span class="page-badge">
+        REQUESTER DASHBOARD
+    </span>
+
+    <h1>
+        My Blood Requests
+    </h1>
+
+    <p class="subtitle">
+        Need blood? Submit a request and connect with available donors.
+    </p>
+
+
+    <!-- =========================
+         SUCCESS / ERROR
+    ========================= -->
+
+    {% if success %}
+
+    <div class="alert alert-success">
+        ✓ {{ success }}
+    </div>
+
+    {% endif %}
+
+
+    {% if error %}
+
+    <div class="alert alert-danger">
+        ⚠ {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    <!-- =========================
+         REQUEST BLOOD FORM
+    ========================= -->
+
+    <div class="request-form-card">
+
+        <div class="request-form-header">
+
+            <div class="request-form-icon">
+                +
+            </div>
+
+            <div>
+
+                <h2>
+                    Request Blood
+                </h2>
+
+                <p>
+                    Fill in the details below to find a matching blood donor.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form method="POST" action="/requester-dashboard">
+
+            <div class="row g-3">
+
+
+                <!-- BLOOD GROUP -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Blood Group
+                    </label>
+
+                    <select
+                        name="blood_group"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Select blood group
+                        </option>
+
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        name="location"
+                        class="form-control"
+                        placeholder="e.g. Virar"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- HOSPITAL -->
+
+                <div class="col-md-7">
+
+                    <label class="form-label">
+                        Hospital
+                    </label>
+
+                    <input
+                        type="text"
+                        name="hospital"
+                        class="form-control"
+                        placeholder="Enter hospital name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- URGENCY -->
+
+                <div class="col-md-5">
+
+                    <label class="form-label">
+                        Urgency
+                    </label>
+
+                    <select
+                        name="urgency"
+                        class="form-select"
+                        required
+                    >
+
+                        <option value="">
+                            Select urgency
+                        </option>
+
+                        <option value="Normal">
+                            Normal
+                        </option>
+
+                        <option value="Urgent">
+                            Urgent
+                        </option>
+
+                        <option value="Critical">
+                            Critical
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-request-btn"
+            >
+                🩸 Submit Blood Request
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- =========================
+         MY REQUESTS HEADER
+    ========================= -->
+
+    <div class="requests-heading">
+
+        <div>
+
+            <h2>
+                My Requests
+            </h2>
+
+            <p>
+                Track the status of your blood requests.
+            </p>
+
+        </div>
+
+        <span class="request-label">
+            BLOOD REQUESTS
+        </span>
+
+    </div>
+
+
+    <!-- =========================
+         REQUEST LIST
+    ========================= -->
+
+    {% if requests %}
+
+        {% for req in requests %}
+
+        <div class="request-card">
+
+            <div class="row align-items-start">
+
+
+                <!-- BLOOD GROUP -->
+
+                <div class="col-md-1 col-3">
+
+                    <div class="blood">
+                        {{ req.blood_group }}
+                    </div>
+
+                </div>
+
+
+                <!-- REQUEST DETAILS -->
+
+                <div class="col-md-7 col-9">
+
+                    <div class="request-title">
+                        {{ req.blood_group }} Blood Request
+                    </div>
+
+                    <div class="info">
+                        📍 {{ req.location }}
+                    </div>
+
+                    <div class="info">
+                        🏥 {{ req.hospital }}
+                    </div>
+
+                    <div class="info">
+                        ⚡ Urgency: {{ req.urgency }}
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="col-md-4 mt-3 mt-md-0 text-md-end">
+
+                    {% if req.status == "Pending" %}
+
+                        <span class="status pending">
+                            Pending
+                        </span>
+
+                    {% elif req.status == "Accepted" %}
+
+                        <span class="status accepted">
+                            ✓ Accepted
+                        </span>
+
+                    {% elif req.status == "Fulfilled" %}
+
+                        <span class="status fulfilled">
+                            ✓ Fulfilled
+                        </span>
+
+                    {% elif req.status == "Closed" %}
+
+                        <span class="status closed">
+                            Closed
+                        </span>
+
+                    {% else %}
+
+                        <span class="status pending">
+                            {{ req.status }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 ACCEPTED REQUEST
+            ========================= -->
+
+            {% if req.status == "Accepted" %}
+
+            <div class="donor-box">
+
+                <div class="donor-header">
+
+                    <div class="donor-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <h5>
+                            Donor Connected
+                        </h5>
+
+                        <div class="donor-subtitle">
+                            A donor has accepted your blood request.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('chat', request_id=req.request_id) }}"
+                    class="btn btn-danger"
+                >
+                    💬 Chat with Donor
+                </a>
+
+
+                <!-- DONOR DETAILS -->
+
+                <div class="contact-grid">
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            Name
+                        </span>
+
+                        <span class="contact-value">
+                            {{ req.donor_name }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            Phone
+                        </span>
+
+                        <span class="contact-value">
+                            {{ req.donor_phone }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <span class="contact-label">
+                            Location
+                        </span>
+
+                        <span class="contact-value">
+                            {{ req.donor_location }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FULFILL -->
+
+                <form
+                    method="POST"
+                    action="/fulfill-request/{{ req.request_id }}"
+                    style="display:inline;"
+                >
+
+                    <button
+                        class="action-btn fulfill"
+                        type="submit"
+                    >
+                        ✓ Mark as Fulfilled
+                    </button>
+
+                </form>
+
+
+                <!-- CLOSE -->
+
+                <form
+                    method="POST"
+                    action="/close-request/{{ req.request_id }}"
+                    style="display:inline;"
+                >
+
+                    <button
+                        class="action-btn close"
+                        type="submit"
+                    >
+                        Close Request
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- =========================
+                 FULFILLED
+            ========================= -->
+
+            {% if req.status == "Fulfilled" %}
+
+            <div class="completed-box">
+
+                <h5>
+                    ✓ Donation Fulfilled
+                </h5>
+
+                <p>
+                    This blood request has been successfully fulfilled.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- =========================
+                 CLOSED
+            ========================= -->
+
+            {% if req.status == "Closed" %}
+
+            <div class="closed-box">
+
+                <h5>
+                    Request Closed
+                </h5>
+
+                <p>
+                    This blood request is now closed.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <!-- =========================
+             EMPTY STATE
+        ========================= -->
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🩸
+            </div>
+
+            <h4>
+                No Requests Yet
+            </h4>
+
+            <p>
+                Submit your first blood request using the form above.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+
+    <div class="bottom-note">
+        BloodConnect • Connecting people when every moment matters.
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

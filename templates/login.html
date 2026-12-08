@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - BloodConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fc;
+            color: #172033;
+        }
+
+        /* NAVBAR */
+
+        .topbar {
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            color: #df1f45;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .back-home {
+            color: #555;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-home:hover {
+            color: #df1f45;
+        }
+
+        /* MAIN */
+
+        .login-section {
+            min-height: calc(100vh - 72px);
+            display: flex;
+            align-items: center;
+            padding: 55px 20px;
+        }
+
+        .login-container {
+            max-width: 1050px;
+            width: 100%;
+            margin: auto;
+        }
+
+        /* LEFT SIDE */
+
+        .intro-section {
+            padding: 35px 45px 35px 20px;
+        }
+
+        .intro-badge {
+            display: inline-block;
+            background: #fff0f3;
+            color: #df1f45;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .intro-section h1 {
+            font-size: 46px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .intro-section h1 span {
+            color: #df1f45;
+        }
+
+        .intro-section p {
+            color: #687084;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            color: #263247;
+            font-weight: 600;
+        }
+
+        .benefit-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #fff0f3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #df1f45;
+            font-weight: 800;
+        }
+
+        /* LOGIN CARD */
+
+        .login-card {
+            background: #ffffff;
+            border: 1px solid #e9e9ed;
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 15px 45px rgba(25, 30, 45, 0.08);
+        }
+
+        .login-header {
+            margin-bottom: 28px;
+        }
+
+        .login-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            background: #fff0f3;
+            color: #df1f45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .login-header h2 {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .login-header p {
+            color: #7a8190;
+            margin: 0;
+        }
+
+        /* FORM */
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #293246;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            height: 52px;
+            border-radius: 12px;
+            border: 1px solid #dfe2e8;
+            padding: 0 15px;
+            font-size: 15px;
+            color: #222;
+        }
+
+        .form-control::placeholder {
+            color: #9ba1ad;
+        }
+
+        .form-control:focus {
+            border-color: #df1f45;
+            box-shadow: 0 0 0 4px rgba(223, 31, 69, 0.09);
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 12px;
+            background: #df1f45;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 8px;
+            transition: 0.2s ease;
+        }
+
+        .login-btn:hover {
+            background: #c9183b;
+            transform: translateY(-1px);
+        }
+
+        /* ERROR */
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+        }
+
+        /* REGISTER */
+
+        .register-text {
+            text-align: center;
+            margin: 24px 0 0;
+            color: #737b89;
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: #df1f45;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-text a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            text-align: center;
+            color: #9a9faa;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 991px) {
+
+            .intro-section {
+                padding: 20px 10px 35px;
+                text-align: center;
+            }
+
+            .intro-section p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .benefits {
+                display: none;
+            }
+
+            .intro-section h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .topbar {
+                height: 65px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .login-section {
+                min-height: calc(100vh - 65px);
+                padding: 30px 15px;
+            }
+
+            .login-card {
+                padding: 28px 22px;
+                border-radius: 20px;
+            }
+
+            .intro-section h1 {
+                font-size: 32px;
+            }
+
+            .intro-section p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="topbar">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a href="/" class="brand">
+                🩸 BloodConnect
+            </a>
+
+            <a href="/" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- LOGIN SECTION -->
+
+    <section class="login-section">
+
+        <div class="login-container">
+
+            <div class="row align-items-center g-4">
+
+                <!-- LEFT CONTENT -->
+
+                <div class="col-lg-6">
+
+                    <div class="intro-section">
+
+                        <span class="intro-badge">
+                            WELCOME BACK
+                        </span>
+
+                        <h1>
+                            Connect.<br>
+                            <span>Donate.</span><br>
+                            Save lives.
+                        </h1>
+
+                        <p>
+                            Sign in to your BloodConnect account and
+                            continue making a difference in your community.
+                        </p>
+
+                        <div class="benefits">
+
+                            <div class="benefit">
+
+                                <div class="benefit-icon">
+                                    ✓
+                                </div>
+
+                                <span>
+                                    Manage your blood requests
+                                </span>
+
+                            </div>
+
+                            <div class="benefit">
+
+                                <div class="benefit-icon">
+                                    ✓
+                                </div>
+
+                                <span>
+                                    Stay connected with donors
+                                </span>
+
+                            </div>
+
+                            <div class="benefit">
+
+                                <div class="benefit-icon">
+                                    ✓
+                                </div>
+
+                                <span>
+                                    Help people when they need it most
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <div class="col-lg-5 offset-lg-1">
+
+                    <div class="login-card">
+
+                        <div class="login-header">
+
+                            <div class="login-icon">
+                                🔐
+                            </div>
+
+                            <h2>
+                                Welcome Back
+                            </h2>
+
+                            <p>
+                                Login to continue to BloodConnect.
+                            </p>
+
+                        </div>
+
+
+                        <!-- ERROR MESSAGE -->
+
+                        {% if error %}
+
+                        <div class="alert alert-danger mb-4">
+                            {{ error }}
+                        </div>
+
+                        {% endif %}
+
+
+                        <!-- LOGIN FORM -->
+
+                        <form method="POST" action="/login">
+
+                            <!-- EMAIL -->
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter your email"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- PASSWORD -->
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- LOGIN BUTTON -->
+
+                            <button
+                                type="submit"
+                                class="login-btn"
+                            >
+                                Login to BloodConnect →
+                            </button>
+
+                        </form>
+
+
+                        <!-- REGISTER -->
+
+                        <p class="register-text">
+
+                            Don't have an account?
+
+                            <a href="/register">
+                                Create one
+                            </a>
+
+                        </p>
+
+
+                        <div class="security-note">
+                            Your account information is kept secure.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

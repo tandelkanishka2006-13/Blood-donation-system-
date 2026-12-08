@@ -1,0 +1,1308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect - Donate, Connect, Save Lives</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #ed123d;
+            --red-dark: #c90e32;
+            --navy: #102746;
+            --text: #536985;
+            --background: #f7f8fa;
+            --border: #f0e4e8;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--navy);
+            font-family: "DM Sans", Arial, sans-serif;
+        }
+
+        a { text-decoration: none; }
+
+        .container { max-width: 1200px; }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid #f0edf0;
+            padding: 11px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--navy);
+            font-family: Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .brand:hover { color: var(--navy); }
+
+        .brand-drop {
+            color: var(--red);
+            font-size: 2.15rem;
+            line-height: 1;
+        }
+
+        .brand-red { color: var(--red); }
+
+        .brand-tagline {
+            display: block;
+            color: var(--text);
+            font: 500 .66rem "DM Sans", sans-serif;
+            letter-spacing: 0;
+            margin-top: 2px;
+        }
+
+        .nav-link {
+            color: #52647f !important;
+            font-size: .87rem;
+            font-weight: 500;
+            padding: 10px 13px !important;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active { color: var(--red) !important; }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            height: 2px;
+            left: 13px;
+            right: 13px;
+            bottom: 3px;
+            background: var(--red);
+        }
+
+        .nav-heart {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            margin: 0 10px;
+            color: var(--red);
+            background: #fff0f3;
+            border-radius: 50%;
+            font-size: 1.15rem;
+        }
+
+        .btn-main, .btn-outline-main {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            border-radius: 12px;
+            padding: 12px 23px;
+            font-size: .89rem;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+
+        .btn-main {
+            color: white;
+            background: linear-gradient(115deg, #f01843, #df0735);
+            border: 1px solid var(--red);
+            box-shadow: 0 5px 12px rgba(237,18,61,.08);
+        }
+
+        .btn-main:hover {
+            color: white;
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-main {
+            color: var(--red);
+            background: white;
+            border: 1px solid #ff4163;
+        }
+
+        .btn-outline-main:hover {
+            color: white;
+            background: var(--red);
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 0;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 79% 45%, #ffe8ed 0, transparent 37%),
+                linear-gradient(110deg, #fff 0%, #fff 43%, #fff5f7 100%);
+        }
+
+        .hero-inner { padding-top: 35px; padding-bottom: 28px; }
+
+        .hero-badge, .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 13px;
+            border-radius: 30px;
+            color: #9b263d;
+            background: #fff0f3;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .45px;
+        }
+
+        .hero h1 {
+            margin: 17px 0 12px;
+            color: #102744;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.02;
+            letter-spacing: -1.7px;
+        }
+
+        .hero h1 span { color: var(--red); }
+
+        .hero-description {
+            max-width: 520px;
+            margin: 13px 0 19px;
+            color: var(--text);
+            font-size: .99rem;
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        /* HERO ILLUSTRATION */
+
+        .hero-art {
+            position: relative;
+            min-height: 390px;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse, #fff 0%, #fff0f3 52%, transparent 74%);
+        }
+
+        .world-map {
+            position: absolute;
+            inset: 5% 0;
+            opacity: .28;
+            background-image: radial-gradient(#f2b3c0 1px, transparent 1.6px);
+            background-size: 10px 10px;
+            mask-image: radial-gradient(ellipse, black 15%, transparent 72%);
+        }
+
+        .ribbon {
+            position: absolute;
+            width: 290px;
+            height: 350px;
+            border: 7px solid transparent;
+            border-left-color: #f52a4f;
+            border-right-color: #f52a4f;
+            border-radius: 50%;
+            transform: rotate(28deg);
+            filter: drop-shadow(0 3px 5px #f6b3c0);
+        }
+
+        .ribbon-two {
+            width: 380px;
+            height: 220px;
+            border-width: 5px;
+            border-left-color: #ff8da2;
+            border-right-color: #dc123b;
+            transform: rotate(-35deg);
+        }
+
+        .art-heart {
+            position: absolute;
+            color: #ff9aac;
+            font-size: 2rem;
+            text-shadow: 0 4px 9px #ffd4dd;
+        }
+
+        .art-heart.one { left: 9%; top: 30%; }
+        .art-heart.two { right: 5%; top: 13%; font-size: 2.7rem; }
+        .art-heart.three { left: 34%; top: 8%; font-size: 1.7rem; }
+
+        .drop-orbit {
+            position: relative;
+            z-index: 2;
+            width: 235px;
+            height: 235px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(237,18,61,.12);
+            border-radius: 50%;
+            background: rgba(255,255,255,.3);
+        }
+
+        .drop-orbit::before,
+        .drop-orbit::after {
+            content: "";
+            position: absolute;
+            inset: 15px;
+            border: 1px solid rgba(237,18,61,.12);
+            border-radius: 50%;
+        }
+
+        .drop-orbit::after { inset: -15px; }
+
+        .main-drop {
+            width: 105px;
+            height: 150px;
+            filter: drop-shadow(0 15px 12px rgba(201,14,50,.23));
+        }
+
+        .art-copy {
+            position: absolute;
+            top: 32%;
+            right: 1%;
+            z-index: 3;
+            color: var(--navy);
+            font-family: Georgia, serif;
+            font-size: .86rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .art-copy span { color: var(--red); }
+
+        .floating-card {
+            position: absolute;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 13px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 15px;
+            background: rgba(255,255,255,.94);
+            box-shadow: 0 9px 25px rgba(38,40,63,.09);
+            color: var(--navy);
+            font-size: .69rem;
+            line-height: 1.5;
+        }
+
+        .floating-card .mini-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            color: var(--red);
+            background: #fff0f3;
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        .floating-safe { right: 1%; top: 53%; }
+        .floating-community { right: 5%; bottom: 4%; }
+
+        /* STATISTICS */
+
+        .stats {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            color: var(--red);
+            background: #fff0f3;
+            border: 1px solid #ffe2e8;
+            border-radius: 50%;
+            font-size: 1.15rem;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--navy);
+            font-size: 1.12rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .stat small {
+            color: var(--text);
+            font-size: .69rem;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section { padding: 15px 0 24px; }
+
+        .section-heading {
+            margin-bottom: 27px;
+            text-align: center;
+        }
+
+        .section-badge { font-size: .69rem; }
+
+        .section-title {
+            margin: 8px 0 6px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(2rem, 3.2vw, 2.65rem);
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .section-title span { color: var(--red); }
+
+        .section-subtitle {
+            max-width: 670px;
+            margin: 0 auto;
+            color: var(--text);
+            font-size: .83rem;
+            line-height: 1.55;
+        }
+
+        /* FEATURE CARDS */
+
+        .feature-card {
+            height: 100%;
+            padding: 18px 20px;
+            border: 1px solid #f7dfe5;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #fff, #fff8fa);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 27px rgba(24,38,64,.07);
+        }
+
+        .feature-card.donor-card {
+            border-color: #d8f1e9;
+            background: linear-gradient(145deg, #fff, #f5fcfa);
+        }
+
+        .feature-card.emergency-card {
+            border-color: #fae8c8;
+            background: linear-gradient(145deg, #fff, #fffcf5);
+        }
+
+        .feature-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .feature-icon {
+            width: 53px;
+            height: 53px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            color: white;
+            background: linear-gradient(135deg, #ff2450, #db0032);
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        .donor-card .feature-icon {
+            background: linear-gradient(135deg, #58ceb3, #25a88d);
+        }
+
+        .emergency-card .feature-icon {
+            background: linear-gradient(135deg, #ffbd45, #f39a17);
+        }
+
+        .feature-arrow {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--red);
+            background: #fff0f3;
+            font-size: 1.1rem;
+        }
+
+        .donor-card .feature-arrow {
+            color: #159a7e;
+            background: #e8f8f3;
+        }
+
+        .emergency-card .feature-arrow {
+            color: #f08a00;
+            background: #fff4df;
+        }
+
+        .feature-card h3 {
+            margin: 9px 0 3px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 1.32rem;
+            font-weight: 800;
+        }
+
+        .feature-card p {
+            min-height: 62px;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: .83rem;
+            line-height: 1.5;
+        }
+
+        .feature-link {
+            color: var(--red);
+            font-size: .81rem;
+            font-weight: 800;
+        }
+
+        .donor-card .feature-link { color: #11977a; }
+        .emergency-card .feature-link { color: #ed7900; }
+
+        .feature-link:hover { text-decoration: underline; }
+
+        /* ELIGIBILITY */
+
+        .eligibility-section {
+            padding: 24px 0;
+            background: #fff;
+            border-top: 1px solid #f1edf0;
+            border-bottom: 1px solid #f1edf0;
+        }
+
+        .eligibility-title {
+            margin: 8px 0 8px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(2rem, 3.2vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .eligibility-title span { color: var(--red); }
+
+        .eligibility-description {
+            max-width: 420px;
+            margin-bottom: 14px;
+            color: var(--text);
+            font-size: .84rem;
+            line-height: 1.6;
+        }
+
+        .eligibility-panel {
+            padding: 22px;
+            border: 1px solid #f5f1f3;
+            border-radius: 17px;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(25,40,65,.035);
+        }
+
+        .eligibility-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px 20px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .eligibility-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text);
+            font-size: .78rem;
+            line-height: 1.5;
+        }
+
+        .check-icon {
+            width: 31px;
+            height: 31px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            color: var(--red);
+            background: #ffe8ed;
+            border-radius: 50%;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        /* ABOUT */
+
+        .about-section { padding: 24px 0 15px; }
+
+        .about-title {
+            margin: 8px 0 7px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(1.9rem, 3vw, 2.45rem);
+            font-weight: 800;
+            line-height: 1.14;
+        }
+
+        .about-title span { color: var(--red); }
+
+        .about-text {
+            margin-bottom: 6px;
+            color: var(--text);
+            font-size: .81rem;
+            line-height: 1.5;
+        }
+
+        .about-art {
+            position: relative;
+            min-height: 245px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle, #fff 0, #fff2f5 63%, transparent 76%);
+        }
+
+        .about-orbit {
+            position: absolute;
+            width: 205px;
+            height: 205px;
+            border: 1px solid #f8ccd5;
+            border-radius: 50%;
+        }
+
+        .about-orbit::before {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            border: 1px dashed #f4c5cf;
+            border-radius: 50%;
+        }
+
+        .about-drop {
+            position: relative;
+            z-index: 1;
+            color: var(--red);
+            font-size: 6rem;
+            filter: drop-shadow(0 13px 12px rgba(237,18,61,.2));
+        }
+
+        .about-label {
+            position: absolute;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--navy);
+            font-size: .76rem;
+            font-weight: 700;
+        }
+
+        .about-label .label-icon {
+            width: 53px;
+            height: 53px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #ffe0e6;
+            border-radius: 50%;
+            color: var(--red);
+            background: white;
+            box-shadow: 0 7px 18px rgba(237,18,61,.09);
+            font-size: 1.35rem;
+        }
+
+        .about-label.one { top: 18%; left: 4%; }
+        .about-label.two { top: 18%; right: 0; }
+        .about-label.three { bottom: 9%; left: 0; }
+        .about-label.four { bottom: 8%; right: 0; }
+
+        /* CTA */
+
+        .cta-section { padding: 0 0 13px; }
+
+        .cta-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 23px 35px;
+            border-radius: 17px;
+            color: white;
+            background: linear-gradient(110deg, #f04760, #ed173c 78%);
+            box-shadow: 0 10px 25px rgba(237,18,61,.13);
+        }
+
+        .cta-content {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .cta-heart {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            color: var(--red);
+            background: white;
+            font-size: 1.8rem;
+        }
+
+        .cta-card h2 {
+            margin: 0 0 5px;
+            color: white;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+            font-weight: 800;
+        }
+
+        .cta-card p {
+            max-width: 600px;
+            margin: 0;
+            color: #fff8fa;
+            font-size: .85rem;
+            line-height: 1.5;
+        }
+
+        .cta-card .btn-main {
+            flex-shrink: 0;
+            color: var(--red);
+            background: white;
+            border-color: white;
+            box-shadow: none;
+        }
+
+        .cta-card .btn-main:hover {
+            color: var(--red-dark);
+            background: #fff0f3;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 16px 0;
+            background: white;
+            border-top: 1px solid #f0edf0;
+        }
+
+        .footer-brand {
+            color: var(--navy);
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .footer-brand:hover { color: var(--navy); }
+
+        .footer-text {
+            color: var(--text);
+            font-size: .68rem;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            font-size: .72rem;
+        }
+
+        .footer-links a:hover { color: var(--red); }
+
+        .social-links {
+            display: flex;
+            justify-content: flex-end;
+            gap: 18px;
+            margin-bottom: 7px;
+        }
+
+        .social-links a {
+            color: var(--navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .social-links a:hover { color: var(--red); }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .navbar-nav { padding-top: 12px; }
+            .nav-link.active::after { display: none; }
+            .nav-heart { display: none; }
+
+            .hero-inner { padding-top: 30px; }
+            .hero-art { min-height: 360px; margin-top: 12px; }
+            .hero h1 { font-size: 3.3rem; }
+            .stats { gap: 18px; }
+
+            .eligibility-description { max-width: 100%; }
+            .about-art { margin-top: 10px; }
+
+            .cta-card { padding: 25px; }
+        }
+
+        @media (max-width: 767px) {
+            .hero-inner { padding-top: 27px; padding-bottom: 25px; }
+            .hero h1 { font-size: 2.9rem; letter-spacing: -1px; }
+            .hero-description { font-size: .92rem; }
+            .hero-actions { gap: 9px; }
+            .hero-actions .btn-main,
+            .hero-actions .btn-outline-main { padding: 12px 15px; }
+
+            .hero-art { min-height: 320px; }
+            .drop-orbit { width: 185px; height: 185px; }
+            .main-drop { width: 85px; height: 125px; }
+            .ribbon { transform: scale(.8) rotate(28deg); }
+            .ribbon-two { transform: scale(.8) rotate(-35deg); }
+            .art-copy { right: 1%; top: 25%; font-size: .72rem; }
+            .floating-card { padding: 8px; font-size: .62rem; }
+            .floating-safe { top: 59%; right: 0; }
+            .floating-community { bottom: 0; right: 0; }
+            .floating-card .mini-icon { width: 30px; height: 30px; }
+
+            .stats { gap: 14px; }
+            .stat { gap: 7px; }
+            .stat-icon { width: 38px; height: 38px; }
+            .stat strong { font-size: .97rem; }
+            .stat small { font-size: .63rem; }
+
+            .section { padding: 32px 0; }
+            .section-heading { margin-bottom: 22px; }
+            .feature-card { padding: 21px; }
+            .feature-card p { min-height: 0; }
+
+            .eligibility-section { padding: 30px 0; }
+            .eligibility-panel { margin-top: 8px; padding: 18px; }
+            .eligibility-list { grid-template-columns: 1fr; gap: 14px; }
+
+            .about-section { padding: 30px 0 20px; }
+            .about-art { min-height: 260px; }
+            .about-label .label-icon { width: 42px; height: 42px; }
+            .about-label { font-size: .69rem; }
+
+            .cta-card { align-items: stretch; flex-direction: column; padding: 23px; }
+            .cta-content { align-items: flex-start; gap: 14px; }
+            .cta-heart { width: 48px; height: 48px; font-size: 1.4rem; }
+            .cta-card h2 { font-size: 1.4rem; }
+            .cta-card p { font-size: .8rem; }
+            .cta-card .btn-main { width: 100%; }
+
+            .footer-links { justify-content: flex-start; margin: 12px 0; }
+            .social-links { justify-content: flex-start; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a href="/" class="brand">
+            <span class="brand-drop">♥</span>
+            <span>
+                Blood<span class="brand-red">Connect</span>
+                <span class="brand-tagline">Donate · Connect · Save Lives</span>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How It Works</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#eligibility">Eligibility</a>
+                </li>
+
+                <li class="nav-item">
+                    <span class="nav-heart">♥</span>
+                </li>
+
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a href="/login" class="btn-outline-main">Login</a>
+                </li>
+
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a href="/register" class="btn-main">Register</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-inner">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="hero-badge">♥ &nbsp; COMMUNITY BLOOD DONATION PLATFORM</span>
+
+                <h1>
+                    Find blood.<br>
+                    Connect. <span>Help.</span>
+                </h1>
+
+                <p class="hero-description">
+                    BloodConnect helps people find matching blood donors
+                    and allows donors to respond to blood requests in
+                    their area. Together we can save lives.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="/register" class="btn-main">
+                        Request Blood <span>→</span>
+                    </a>
+
+                    <a href="/register" class="btn-outline-main">
+                        <span>♟</span> Become a Donor
+                    </a>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat">
+                        <div class="stat-icon">♟</div>
+                        <div>
+                            <strong>1000+</strong>
+                            <small>Registered Users</small>
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-icon">♥</div>
+                        <div>
+                            <strong>500+</strong>
+                            <small>Blood Requests</small>
+                        </div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="stat-icon">♥</div>
+                        <div>
+                            <strong>Lives</strong>
+                            <small>Being Saved</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Decorative blood-drop illustration -->
+            <div class="col-lg-6">
+                <div class="hero-art">
+
+                    <div class="world-map"></div>
+                    <div class="ribbon"></div>
+                    <div class="ribbon ribbon-two"></div>
+
+                    <span class="art-heart one">♥</span>
+                    <span class="art-heart two">♡</span>
+                    <span class="art-heart three">♥</span>
+
+                    <div class="drop-orbit">
+                        <svg class="main-drop" viewBox="0 0 100 140"
+                             xmlns="http://www.w3.org/2000/svg"
+                             role="img" aria-label="Blood drop illustration">
+                            <defs>
+                                <linearGradient id="bloodGradient"
+                                                x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ff8199"/>
+                                    <stop offset="40%" stop-color="#f21c46"/>
+                                    <stop offset="100%" stop-color="#a80029"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 5 C40 28 13 60 13 87
+                                     C13 112 29 132 50 132
+                                     C71 132 87 112 87 87
+                                     C87 60 60 28 50 5Z"
+                                  fill="url(#bloodGradient)"/>
+                            <path d="M36 65 C28 79 29 89 33 97"
+                                  fill="none" stroke="#fff"
+                                  stroke-width="5" stroke-linecap="round"
+                                  opacity=".75"/>
+                            <ellipse cx="65" cy="103" rx="5" ry="9"
+                                     fill="#fff" opacity=".18"/>
+                        </svg>
+                    </div>
+
+                    <div class="art-copy">
+                        A DROP<br>
+                        TODAY<br>
+                        A <span>BRIGHTER</span><br>
+                        TOMORROW
+                    </div>
+
+                    <div class="floating-card floating-safe">
+                        <span class="mini-icon">✚</span>
+                        <span>Safe<br>Reliable<br>Community Driven</span>
+                    </div>
+
+                    <div class="floating-card floating-community">
+                        <span class="mini-icon">♟</span>
+                        <span>Connecting<br>Donors &amp; Recipients<br>Across Communities</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-badge">♧ &nbsp; HOW IT WORKS</span>
+
+            <h2 class="section-title">
+                Choose <span>Your Path</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Whether you need blood, want to donate, or face an emergency —
+                we've got you covered. It's simple, fast and designed for everyone.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-top">
+                        <div class="feature-icon">⌕</div>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                    <h3>Need Blood?</h3>
+                    <p>
+                        Find available donors who match your required
+                        blood group and location.
+                    </p>
+
+                    <a href="/register" class="feature-link">
+                        Search Blood &nbsp; →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card donor-card">
+                    <div class="feature-top">
+                        <div class="feature-icon">♟</div>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                    <h3>Want to Donate?</h3>
+                    <p>
+                        Register as a donor and make your availability
+                        visible to people in need.
+                    </p>
+
+                    <a href="/register" class="feature-link">
+                        Register as Donor &nbsp; →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card emergency-card">
+                    <div class="feature-top">
+                        <div class="feature-icon">ϟ</div>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                    <h3>Emergency?</h3>
+                    <p>
+                        Submit an urgent blood request so compatible
+                        donors can be identified quickly.
+                    </p>
+
+                    <a href="/register" class="feature-link">
+                        Emergency Request &nbsp; →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ELIGIBILITY -->
+<section class="eligibility-section" id="eligibility">
+    <div class="container">
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-5">
+                <span class="section-badge">♥ &nbsp; ELIGIBILITY</span>
+
+                <h2 class="eligibility-title">
+                    Who Can <span>Donate?</span>
+                </h2>
+
+                <p class="eligibility-description">
+                    Donating blood is a simple, safe and life-saving act.
+                    To ensure the safety of donors and recipients,
+                    certain health criteria must be met.
+                </p>
+
+                <a href="/register" class="btn-main">
+                    Register Now &nbsp; →
+                </a>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="eligibility-panel">
+                    <ul class="eligibility-list">
+
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Age between 18–65 years</span>
+                        </li>
+
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Pulse 50–100, no irregularities</span>
+                        </li>
+
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Weight above 45 kg</span>
+                        </li>
+
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>BP: Systolic 100–180, Diastolic 50–100</span>
+                        </li>
+
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>Hemoglobin level of 12.5 g/dL minimum</span>
+                        </li>
+
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <span>No major surgery in the last 6 months</span>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT US -->
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="row align-items-center g-3">
+
+            <div class="col-lg-6">
+                <span class="section-badge">✦ &nbsp; ABOUT US</span>
+
+                <h2 class="about-title">
+                    Connecting People<br>
+                    Through <span>Blood Donation</span>
+                </h2>
+
+                <p class="about-text">
+                    BloodConnect is a community-based blood donor and
+                    emergency request system designed to make it easier
+                    for people to find compatible blood donors when they need them.
+                </p>
+
+                <p class="about-text">
+                    The platform allows donors to maintain their availability
+                    and blood information, while requesters can submit blood
+                    requests and find matching donors based on blood group
+                    and location.
+                </p>
+
+                <p class="about-text">
+                    Our goal is to make the process of finding and connecting
+                    with blood donors simple, organized and accessible.
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="about-art">
+
+                    <div class="about-orbit"></div>
+
+                    <div class="about-drop" aria-hidden="true">♥</div>
+
+                    <div class="about-label one">
+                        <span>Save<br>Lives</span>
+                        <span class="label-icon">♥</span>
+                    </div>
+
+                    <div class="about-label two">
+                        <span class="label-icon">♟</span>
+                        <span>Stronger<br>Communities</span>
+                    </div>
+
+                    <div class="about-label three">
+                        <span class="label-icon">ϟ</span>
+                        <span>Faster<br>Support</span>
+                    </div>
+
+                    <div class="about-label four">
+                        <span class="label-icon">✚</span>
+                        <span>A Healthier<br>Tomorrow</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card">
+
+            <div class="cta-content">
+                <div class="cta-heart">♥</div>
+
+                <div>
+                    <h2>Every Connection Can Make A Difference.</h2>
+                    <p>
+                        Join BloodConnect and become part of a community
+                        helping people find blood when they need it.
+                    </p>
+                </div>
+            </div>
+
+            <a href="/register" class="btn-main">
+                Get Started &nbsp; →
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="row align-items-center g-3">
+
+            <div class="col-lg-4 col-md-6">
+                <a href="/" class="footer-brand">
+                    <span class="brand-drop">♥</span>
+                    Blood<span class="brand-red">Connect</span>
+                </a>
+
+                <div class="footer-text">
+                    Community Blood Donor &amp; Emergency Request System
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <span>|</span>
+                    <a href="#about">About Us</a>
+                    <span>|</span>
+                    <a href="#how-it-works">How It Works</a>
+                    <span>|</span>
+                    <a href="#eligibility">Eligibility</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="social-links">
+                    <a href="#home" aria-label="Facebook">f</a>
+                    <a href="#home" aria-label="Instagram">◎</a>
+                    <a href="#home" aria-label="Twitter">♥</a>
+                </div>
+
+                <div class="footer-text text-lg-end">
+                    © 2026 BloodConnect. All rights reserved.
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

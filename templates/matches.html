@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Matching Donors | BloodConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            background: #f7f8fa;
+            font-family: "DM Sans", sans-serif;
+            color: #202124;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid #eee;
+            padding: 16px 6%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #222;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: #e63946;
+            color: white;
+            border-radius: 50% 50% 50% 10%;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo span {
+            transform: rotate(45deg);
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 20px;
+        }
+
+        .brand-text small {
+            color: #777;
+            font-size: 11px;
+        }
+
+        .logout {
+            color: #e63946;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 45px 20px;
+        }
+
+        h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 40px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 32px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 18px;
+            border: 1px solid #eee;
+            box-shadow: 0 8px 25px rgba(0,0,0,.05);
+        }
+
+        .blood {
+            width: 68px;
+            height: 68px;
+            background: #fff0f1;
+            color: #e63946;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .donor-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .info {
+            color: #666;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .available {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #d1e7dd;
+            color: #146c43;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .contact {
+            display: inline-block;
+            background: #e63946;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .contact:hover {
+            background: #c92f3b;
+            color: white;
+        }
+
+        .empty {
+            background: white;
+            border-radius: 22px;
+            text-align: center;
+            padding: 60px 20px;
+            color: #777;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="container-fluid">
+
+        <a href="/" class="brand">
+
+            <div class="logo">
+                <span>♥</span>
+            </div>
+
+            <div class="brand-text">
+                <strong>BloodConnect</strong>
+                <small>Donate · Connect · Save Lives</small>
+            </div>
+
+        </a>
+
+        <a href="/logout" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="main">
+
+    <h1>Matching Donors</h1>
+
+    <p class="subtitle">
+        Donors matching your blood requirement are shown below.
+    </p>
+
+
+    {% if donors %}
+
+        {% for donor in donors %}
+
+        <div class="match-card">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1 col-3 mb-3 mb-md-0">
+
+                    <div class="blood">
+                        {{ donor.blood_group }}
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-7 col-9 mb-3 mb-md-0">
+
+                    <div class="donor-name">
+                        {{ donor.name }}
+                    </div>
+
+                    <div class="info">
+                        🩸 Blood Group:
+                        <strong>{{ donor.blood_group }}</strong>
+                    </div>
+
+                    <div class="info">
+                        📍 Location:
+                        {{ donor.location }}
+                    </div>
+
+                    {% if donor.phone %}
+                    <div class="info">
+                        📞 Phone:
+                        {{ donor.phone }}
+                    </div>
+                    {% endif %}
+
+                    {% if donor.email %}
+                    <div class="info">
+                        ✉ Email:
+                        {{ donor.email }}
+                    </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="col-md-4 text-md-end">
+
+                    <div class="mb-3">
+
+                        <span class="available">
+                            ✓ Available Donor
+                        </span>
+
+                    </div>
+
+                    {% if donor.phone %}
+
+                    <a href="tel:{{ donor.phone }}"
+                       class="contact">
+                        Contact Donor
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">🩸</div>
+
+            <h4>No matching donors found</h4>
+
+            <p>
+                We couldn't find an available donor matching your request right now.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
